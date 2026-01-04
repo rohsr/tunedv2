@@ -3,11 +3,15 @@ import type React from "react"
 export const Logo = (props: React.SVGProps<SVGSVGElement>) => {
   return (
     <div
-      className="text-2xl md:text-3xl font-bold text-primary"
-      style={{ fontFamily: "'Sentient', sans-serif", fontWeight: 200 }}
+      className="text-lg md:text-xl font-bold text-white tracking-wider whitespace-nowrap"
+      style={{
+        fontFamily: "var(--font-oswald), sans-serif",
+        fontWeight: 700,
+        letterSpacing: "0.15em",
+      }}
       {...(props as any)}
     >
-      Tuned
+      TUNED COLLECTIVE
     </div>
   )
 }

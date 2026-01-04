@@ -11,16 +11,24 @@ export function Hero() {
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <div className="text-center mb-16">
           <h1
-            className="text-7xl md:text-8xl font-light text-foreground mb-4"
-            style={{ fontFamily: "'Sentient', sans-serif" }}
+            className="text-6xl md:text-7xl font-bold text-foreground mb-2"
+            style={{
+              fontFamily: "var(--font-oswald), sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.1em",
+            }}
           >
-            Tuned
+            TUNED MUSIC GROUP
           </h1>
           <p
-            className="text-xl md:text-2xl text-foreground/80"
-            style={{ fontFamily: "'Sentient', sans-serif", fontWeight: 300 }}
+            className="text-sm md:text-base text-foreground/70 tracking-widest mt-4"
+            style={{
+              fontFamily: "var(--font-oswald), sans-serif",
+              fontWeight: 400,
+              letterSpacing: "0.2em",
+            }}
           >
-            Music Group
+            SOUNDING THE FUTURE BY MUSIC...
           </p>
         </div>
 
