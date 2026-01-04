@@ -1,12 +1,26 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import { Logo } from "./logo"
 import { MobileMenu } from "./mobile-menu"
 
 export const Header = () => {
   const [loginOpen, setLoginOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setLoginOpen(false)
+      }
+    }
+
+    if (loginOpen) {
+      document.addEventListener("mousedown", handleClickOutside)
+      return () => document.removeEventListener("mousedown", handleClickOutside)
+    }
+  }, [loginOpen])
 
   return (
     <div className="fixed z-50 pt-8 md:pt-14 top-0 left-0 w-full">
@@ -35,15 +49,17 @@ export const Header = () => {
           </Link>
         </nav>
 
-        <div className="relative max-lg:hidden">
+        <div className="relative max-lg:hidden" ref={dropdownRef}>
           <button
             onClick={() => setLoginOpen(!loginOpen)}
             className="uppercase transition-colors ease-out duration-150 font-mono text-primary hover:text-primary/80"
+            aria-label="Open login menu"
+            aria-expanded={loginOpen}
           >
             Login
           </button>
           {loginOpen && (
-            <div className="absolute right-0 mt-2 w-48 bg-background/95 backdrop-blur border border-foreground/20 rounded-lg shadow-lg overflow-hidden">
+            <div className="absolute right-0 mt-2 w-48 bg-background/95 backdrop-blur border border-foreground/20 rounded-lg shadow-lg overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
               <Link
                 href="/creator-login"
                 className="block w-full px-4 py-3 text-left text-foreground/80 hover:text-foreground hover:bg-primary/10 transition-colors"

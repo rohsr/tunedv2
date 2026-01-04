@@ -1,5 +1,5 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { Header } from "@/components/header"
@@ -13,6 +13,17 @@ export const metadata: Metadata = {
   title: "Tuned Music Group",
   description: "Discover and elevate exceptional music talent",
   generator: "v0.app",
+  icons: {
+    icon: "/favicon.ico",
+  },
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: "#000000",
 }
 
 export default function RootLayout({
@@ -21,8 +32,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistMono.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geistMono.variable} antialiased`}>
         <Header />
         {children}
       </body>
