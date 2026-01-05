@@ -6,9 +6,11 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { BlurredBackground } from "@/components/blurred-background"
+import { useAuth } from "@/lib/auth-context"
 
 export default function CreatorLogin() {
   const router = useRouter()
+  const { login } = useAuth()
   const [inviteCode, setInviteCode] = useState("")
   const [email, setEmail] = useState("")
   const [error, setError] = useState("")
@@ -19,7 +21,8 @@ export default function CreatorLogin() {
       setError("Please fill in all fields")
       return
     }
-    // Invite-only validation
+    const name = email.split("@")[0]
+    login(name, email, "creator")
     router.push("/creator-dashboard")
   }
 

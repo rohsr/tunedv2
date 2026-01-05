@@ -6,9 +6,11 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { BlurredBackground } from "@/components/blurred-background"
+import { useAuth } from "@/lib/auth-context"
 
 export default function AdminLogin() {
   const router = useRouter()
+  const { login } = useAuth()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
@@ -19,6 +21,8 @@ export default function AdminLogin() {
       setError("Please fill in all fields")
       return
     }
+    const name = email.split("@")[0]
+    login(name, email, "admin")
     router.push("/admin-dashboard")
   }
 
